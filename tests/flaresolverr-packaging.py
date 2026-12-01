@@ -29,6 +29,9 @@ if __name__ == "__main__":
     else:
         import sysconfig
         check(sysconfig.get_paths()["purelib"])
+        # The bundled WebDriver opens this file for in-place updates as the image user.
+        with pathlib.Path("/app/chromedriver").open("r+b"):
+            pass
         # The bundled driver still imports distutils.version at runtime.
         import undetected_chromedriver
         from distutils.version import LooseVersion

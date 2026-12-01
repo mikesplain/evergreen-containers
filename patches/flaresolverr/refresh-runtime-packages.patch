@@ -8,7 +8,18 @@ diff --git a/Dockerfile b/Dockerfile
 +    && apt-get upgrade -y --no-install-recommends \
      && apt-get install -y --no-install-recommends chromium chromium-common chromium-driver xvfb dumb-init \
          procps curl vim xauth \
-@@ -48,5 +49,9 @@ VOLUME /config
+@@ -37,7 +38,9 @@ RUN dpkg -i /libgl1-mesa-dri.deb 
+     && rm -f /usr/lib/x86_64-linux-gnu/mfx/* \
+     # Create flaresolverr user
+     && useradd --home-dir /app --shell /bin/sh flaresolverr \
+-    && mv /usr/bin/chromedriver chromedriver \
++    # Debian may ship chromedriver as a symlink. The runtime user needs a
++    # writable copy in /app for the bundled WebDriver to patch in place.
++    && cp -L /usr/bin/chromedriver chromedriver \
+     && chown -R flaresolverr:flaresolverr . \
+     # Create config dir
+     && mkdir /config \
+@@ -48,5 +51,9 @@ VOLUME /config
  # Install Python dependencies
  COPY requirements.txt .
 -RUN pip install -r requirements.txt \
