@@ -208,11 +208,11 @@
       "description": "Security-refreshed upstream homepage",
       "mode": "source-rebuild",
       "upstream": {
-        "image": "ghcr.io/gethomepage/homepage:v2.8.0",
+        "image": "ghcr.io/gethomepage/homepage:v2.9.1",
         "sourceRepository": "gethomepage/homepage",
-        "sourceTag": "v2.8.0",
-        "sourceCommit": "08a0c1df566464bfdb327f3fd8f1f5a058d56640",
-        "version": "v2.8.0",
+        "sourceTag": "v2.9.1",
+        "sourceCommit": "ba7db55cb5ce0d5999d1a0d85b8b153dfd927d54",
+        "version": "v2.9.1",
         "license": "GPL-3.0",
         "context": ".",
         "dockerfile": "Dockerfile"
