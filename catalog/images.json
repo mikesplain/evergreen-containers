@@ -158,52 +158,6 @@
       }
     },
     {
-      "name": "notification-controller",
-      "description": "Security-refreshed upstream notification-controller",
-      "mode": "source-rebuild",
-      "upstream": {
-        "image": "ghcr.io/fluxcd/notification-controller:v1.10.2",
-        "sourceRepository": "fluxcd/notification-controller",
-        "sourceTag": "v1.10.2",
-        "sourceCommit": "8b17412fcb3447257d68687cf1a5ecc46bea1043",
-        "version": "v1.10.2",
-        "license": "Apache-2.0",
-        "context": ".",
-        "dockerfile": "Dockerfile"
-      },
-      "build": {
-        "patches": [
-          "patches/notification-controller/refresh-runtime.patch"
-        ]
-      },
-      "output": {
-        "image": "ghcr.io/mikesplain/evergreen-containers/notification-controller"
-      },
-      "release": {
-        "enabled": false,
-        "blockedReason": "Await native contract tests, zero fixable High/Critical scans, and maintainer review before publication."
-      },
-      "platforms": [
-        "linux/amd64",
-        "linux/arm64"
-      ],
-      "test": {
-        "script": "tests/notification-controller.sh",
-        "timeoutSeconds": 300
-      },
-      "policy": {
-        "maxFixableHighCritical": 5,
-        "requireNoRegression": true,
-        "reviewedAt": "2026-10-13",
-        "evidence": "https://github.com/mikesplain/evergreen-containers/actions/runs/38246734153"
-      },
-      "base": {
-        "distribution": "alpine",
-        "version": "3.24",
-        "reviewedAt": "2026-10-01"
-      }
-    },
-    {
       "name": "homepage",
       "description": "Security-refreshed upstream homepage",
       "mode": "source-rebuild",
