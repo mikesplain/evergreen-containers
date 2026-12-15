@@ -162,11 +162,11 @@
       "description": "Security-refreshed upstream notification-controller",
       "mode": "source-rebuild",
       "upstream": {
-        "image": "ghcr.io/fluxcd/notification-controller:v1.10.1",
+        "image": "ghcr.io/fluxcd/notification-controller:v1.10.2",
         "sourceRepository": "fluxcd/notification-controller",
-        "sourceTag": "v1.10.1",
-        "sourceCommit": "841beb3902457dddc40caf8d99175f24445afb81",
-        "version": "v1.10.1",
+        "sourceTag": "v1.10.2",
+        "sourceCommit": "8b17412fcb3447257d68687cf1a5ecc46bea1043",
+        "version": "v1.10.2",
         "license": "Apache-2.0",
         "context": ".",
         "dockerfile": "Dockerfile"
@@ -208,11 +208,11 @@
       "description": "Security-refreshed upstream homepage",
       "mode": "source-rebuild",
       "upstream": {
-        "image": "ghcr.io/gethomepage/homepage:v2.8.0",
+        "image": "ghcr.io/gethomepage/homepage:v2.10.0",
         "sourceRepository": "gethomepage/homepage",
-        "sourceTag": "v2.8.0",
-        "sourceCommit": "08a0c1df566464bfdb327f3fd8f1f5a058d56640",
-        "version": "v2.8.0",
+        "sourceTag": "v2.10.0",
+        "sourceCommit": "d563466fb49774966f0041f63b5fd51db807672f",
+        "version": "v2.10.0",
         "license": "GPL-3.0",
         "context": ".",
         "dockerfile": "Dockerfile"
