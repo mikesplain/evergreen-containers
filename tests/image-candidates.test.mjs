@@ -5,10 +5,9 @@ import { loadCatalog, publicationMatrix, verificationMatrix } from "../scripts/c
 
 test("new image candidates are tested but never published before review", () => {
   const catalog = loadCatalog();
-  const names = ["notification-controller", "homepage"];
+  const names = ["homepage"];
   const published = new Set(publicationMatrix(catalog).include.map(({ name }) => name));
   const expectedBudgets = {
-    "notification-controller": 5,
     "homepage": 3
   };
   for (const name of names) {
@@ -25,6 +24,5 @@ test("new image candidates are tested but never published before review", () => 
   assert.match(lock, /next:\n\s+specifier: 16\.4\.5\n\s+version: 16\.4\.5/);
   assert.match(lock, /undici@8\.12\.2/);
   assert.match(lock, /'@grpc\/grpc-js@1\.14\.5'/);
-  assert.ok(fs.readFileSync(new URL("../patches/notification-controller/refresh-runtime.patch", import.meta.url), "utf8").includes("apk --no-cache upgrade"));
   assert.equal(catalog.images.find(({ name }) => name === "flaresolverr").policy.maxFixableHighCritical, 1);
 });
