@@ -16,14 +16,14 @@ test("the committed catalog is valid", () => {
 test("verification expands every platform", () => {
   const catalog = loadCatalog();
   const matrix = verificationMatrix(catalog);
-  assert.equal(matrix.include.length, 14);
+  assert.equal(matrix.include.length, 12);
   assert.deepEqual(
     matrix.include.map(({ platform }) => platform),
     catalog.images.flatMap(({ platforms }) => platforms)
   );
   assert.deepEqual(
     matrix.include.map(({ runner }) => runner),
-    Array.from({ length: 7 }, () => ["ubuntu-24.04", "ubuntu-24.04-arm"]).flat()
+    Array.from({ length: 6 }, () => ["ubuntu-24.04", "ubuntu-24.04-arm"]).flat()
   );
 });
 
