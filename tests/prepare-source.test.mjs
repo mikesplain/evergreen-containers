@@ -79,7 +79,7 @@ test("prepare-source copies catalog overlays into the source checkout", () => {
 
     assert.equal(result.status, 0, result.stderr);
     const packageJson = JSON.parse(readFileSync(path.join(source, "package.json"), "utf8"));
-    assert.equal(packageJson.dependencies["@kubernetes/client-node"], "^0.22.3");
+    assert.equal(packageJson.dependencies["@kubernetes/client-node"], "^2.0.3");
     assert.equal(packageJson.dependencies.uuid, "^11.1.1");
   } finally {
     rmSync(source, { recursive: true, force: true });
