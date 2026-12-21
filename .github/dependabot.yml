@@ -12,3 +12,51 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  - package-ecosystem: npm_and_yarn
+    directory: /overlays/democratic-csi
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      democratic-csi-npm:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm_and_yarn
+    directory: /overlays/homepage
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      homepage-npm:
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directory: /overlays/sockpuppetbrowser
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      sockpuppetbrowser-pip:
+        patterns:
+          - "*"
+
+  - package-ecosystem: pip
+    directory: /overlays/flaresolverr
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: Etc/UTC
+    groups:
+      flaresolverr-pip:
+        patterns:
+          - "*"
