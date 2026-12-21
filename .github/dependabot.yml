@@ -25,8 +25,8 @@ updates:
         patterns:
           - "*"
         update-types:
-          - "version-update:semver-minor"
-          - "version-update:semver-patch"
+          - "minor"
+          - "patch"
 
   - package-ecosystem: npm
     directory: /overlays/homepage
@@ -40,8 +40,8 @@ updates:
         patterns:
           - "*"
         update-types:
-          - "version-update:semver-minor"
-          - "version-update:semver-patch"
+          - "minor"
+          - "patch"
 
   - package-ecosystem: pip
     directory: /overlays/sockpuppetbrowser
@@ -55,8 +55,8 @@ updates:
         patterns:
           - "*"
         update-types:
-          - "version-update:semver-minor"
-          - "version-update:semver-patch"
+          - "minor"
+          - "patch"
 
   - package-ecosystem: pip
     directory: /overlays/flaresolverr
@@ -70,5 +70,5 @@ updates:
         patterns:
           - "*"
         update-types:
-          - "version-update:semver-minor"
-          - "version-update:semver-patch"
+          - "minor"
+          - "patch"
