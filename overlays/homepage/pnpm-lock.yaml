@@ -97,8 +97,8 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1(react@19.2.8)
       systeminformation:
-        specifier: ^5.33.16
-        version: 5.33.16
+        specifier: ^6.0.4
+        version: 6.0.4
       tough-cookie:
         specifier: ^6.0.2
         version: 6.0.2
@@ -3529,9 +3529,9 @@ packages:
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
 
-  systeminformation@5.33.16:
-    resolution: {integrity: sha512-R+Lh69IJXfJj6bfyH1In5cIR9FTr4hBS39YvlZHZjsK1p9cuELPq7hplZZIb56ZESMMb+DzdKqqE6Iomi01Mvg==}
-    engines: {node: '>=10.0.0'}
+  systeminformation@6.0.4:
+    resolution: {integrity: sha512-QpQyjF5qQqb9WZK6ZlXE3QB2T3kTkUw7+j8an981U0GFGLbf1bhH3GjmRjLBtkQG8Yav+Wg7eKaALqW/jcau6w==}
+    engines: {node: '>=20.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
 
@@ -7367,7 +7367,7 @@ snapshots:
 
   symbol-tree@3.2.4: {}
 
-  systeminformation@5.33.16: {}
+  systeminformation@6.0.4: {}
 
   tabbable@6.5.0: {}
 
