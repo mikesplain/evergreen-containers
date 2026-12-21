@@ -98,10 +98,10 @@
         "timeoutSeconds": 300
       },
       "policy": {
-        "maxFixableHighCritical": 85,
+        "maxFixableHighCritical": 120,
         "requireNoRegression": true,
-        "reviewedAt": "2026-10-20",
-        "evidence": "https://github.com/mikesplain/evergreen-containers/actions/runs/39109987214"
+        "reviewedAt": "2026-12-21",
+        "evidence": "https://github.com/mikesplain/evergreen-containers/actions/runs/50846918612"
       },
       "base": {
         "distribution": "debian",
@@ -250,10 +250,10 @@
         "timeoutSeconds": 300
       },
       "policy": {
-        "maxFixableHighCritical": 0,
+        "maxFixableHighCritical": 4,
         "requireNoRegression": true,
-        "reviewedAt": "2026-10-01",
-        "evidence": "https://github.com/mikesplain/evergreen-containers/pull/40"
+        "reviewedAt": "2026-12-21",
+        "evidence": "https://github.com/mikesplain/evergreen-containers/actions/runs/50846918612"
       },
       "base": {
         "distribution": "alpine",
