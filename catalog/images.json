@@ -162,11 +162,11 @@
       "description": "Security-refreshed upstream homepage",
       "mode": "source-rebuild",
       "upstream": {
-        "image": "ghcr.io/gethomepage/homepage:v2.10.0",
+        "image": "ghcr.io/gethomepage/homepage:v2.11.0",
         "sourceRepository": "gethomepage/homepage",
-        "sourceTag": "v2.10.0",
-        "sourceCommit": "d563466fb49774966f0041f63b5fd51db807672f",
-        "version": "v2.10.0",
+        "sourceTag": "v2.11.0",
+        "sourceCommit": "97a69822f95b7ca62e8f1b1e6f551875b92433c0",
+        "version": "v2.11.0",
         "license": "GPL-3.0",
         "context": ".",
         "dockerfile": "Dockerfile"
@@ -216,11 +216,11 @@
       "description": "Security-refreshed upstream gluetun",
       "mode": "source-rebuild",
       "upstream": {
-        "image": "ghcr.io/qdm12/gluetun:v3.41.3",
+        "image": "ghcr.io/qdm12/gluetun:v3.41.4",
         "sourceRepository": "qdm12/gluetun",
-        "sourceTag": "v3.41.3",
-        "sourceCommit": "3d1e20c5551e9cae1f9d938dc7b7214a6987f27e",
-        "version": "v3.41.3",
+        "sourceTag": "v3.41.4",
+        "sourceCommit": "f1b6798dbd17309a7c7f253e40bb0750207ca340",
+        "version": "v3.41.4",
         "license": "MIT",
         "context": ".",
         "dockerfile": "Dockerfile"
