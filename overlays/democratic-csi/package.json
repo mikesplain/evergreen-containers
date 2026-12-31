@@ -43,7 +43,7 @@
     "yargs": "^17.0.1"
   },
   "devDependencies": {
-    "eslint": "^8.10.0"
+    "eslint": "^10.17.0"
   },
   "overrides": {
     "request": {
