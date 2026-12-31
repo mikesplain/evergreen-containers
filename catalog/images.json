@@ -227,9 +227,7 @@
       },
       "build": {
         "args": {
-          "GO_VERSION": "1.26",
-          "GO_ALPINE_VERSION": "3.23",
-          "VERSION": "v3.41.3"
+          "VERSION": "v3.41.4"
         },
         "patches": [
           "patches/gluetun/refresh-runtime.patch"
