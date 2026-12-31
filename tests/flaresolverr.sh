@@ -12,6 +12,8 @@ docker run --rm --interactive --entrypoint python "$IMAGE" \
 container_name="evergreen-flaresolverr-${RANDOM}"
 
 cleanup() {
+  result=$?
+  if (( result != 0 )); then docker logs "$container_name" || true; fi
   docker rm -f "$container_name" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
@@ -40,14 +42,14 @@ done
 
 response=$(
   curl \
-    --fail \
+    --fail-with-body \
     --silent \
     --show-error \
     --max-time "$TIMEOUT_SECONDS" \
     --header "Content-Type: application/json" \
     --data '{"cmd":"request.get","url":"https://example.com/","maxTimeout":120000}' \
     http://127.0.0.1:8191/v1
-)
+) || { printf '%s\n' "$response" >&2; exit 1; }
 
 # Check target content as well: upstream synthesizes solution.status=200.
 RESPONSE="$response" node "$(dirname "$0")/flaresolverr-response.mjs"

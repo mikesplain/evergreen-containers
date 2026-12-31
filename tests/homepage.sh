@@ -2,6 +2,8 @@
 set -euo pipefail
 : "${IMAGE:?IMAGE must identify the locally built image}"
 : "${TIMEOUT_SECONDS:=300}"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+expected_next=$(node -p 'require(process.argv[1]).dependencies.next' "$script_dir/../overlays/homepage/package.json")
 name="evergreen-homepage-${RANDOM}"
 cleanup() {
   result=$?
@@ -19,5 +21,5 @@ until curl --fail --silent http://127.0.0.1:3000/api/healthcheck >/dev/null; do
   sleep 2
 done
 curl --fail --silent http://127.0.0.1:3000/ >/dev/null
-docker exec "$name" node -e 'if (require("next/package.json").version !== "16.4.5") process.exit(1)'
+docker exec "$name" node -e 'const actual = require("next/package.json").version; if (actual !== process.argv[1]) { console.error(`Expected Next.js ${process.argv[1]}, got ${actual}`); process.exit(1); }' "$expected_next"
 echo 'Homepage health, page and patched Next.js contract passed'

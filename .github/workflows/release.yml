@@ -1,14 +1,8 @@
 name: Weekly releases
 
 on:
+  # Every PR must produce the required verification check, including docs-only PRs.
   pull_request:
-    paths:
-      - ".github/workflows/release.yml"
-      - "catalog/**"
-      - "overlays/**"
-      - "patches/**"
-      - "scripts/**"
-      - "tests/**"
   push:
     branches:
       - main
@@ -219,6 +213,23 @@ jobs:
           name: scan-${{ matrix.name }}-${{ matrix.platformSlug }}
           path: reports
           retention-days: 30
+
+  image-verification:
+    name: Image verification
+    if: ${{ always() }}
+    needs:
+      - catalog
+      - verify
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Require successful catalog and native verification
+        env:
+          CATALOG_RESULT: ${{ needs.catalog.result }}
+          VERIFY_RESULT: ${{ needs.verify.result }}
+        run: |
+          test "$CATALOG_RESULT" = success
+          test "$VERIFY_RESULT" = success
 
   publish:
     if: ${{ github.event_name != 'pull_request' }}
