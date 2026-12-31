@@ -20,6 +20,11 @@ updates:
       day: monday
       time: "04:00"
       timezone: Etc/UTC
+    # The upstream CLI uses the yargs v17 CommonJS singleton API.
+    ignore:
+      - dependency-name: yargs
+        update-types:
+          - version-update:semver-major
     groups:
       democratic-csi-npm:
         patterns:
@@ -50,6 +55,11 @@ updates:
       day: monday
       time: "04:00"
       timezone: Etc/UTC
+    # async-websocket-client 0.1.0 requires websockets >=11.0.2,<12.
+    ignore:
+      - dependency-name: websockets
+        update-types:
+          - version-update:semver-major
     groups:
       sockpuppetbrowser-pip:
         patterns:
