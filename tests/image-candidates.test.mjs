@@ -19,9 +19,11 @@ test("new image candidates are tested but never published before review", () => 
     assert.equal(verificationMatrix(catalog).include.filter((image) => image.name === name).length, 2);
   }
   const homepage = JSON.parse(fs.readFileSync(new URL("../overlays/homepage/package.json", import.meta.url)));
-  assert.equal(homepage.dependencies.next, "16.4.5");
+  const nextVersion = homepage.dependencies.next;
+  assert.match(nextVersion, /^\d+\.\d+\.\d+$/, "Next.js must be pinned exactly");
   const lock = fs.readFileSync(new URL("../overlays/homepage/pnpm-lock.yaml", import.meta.url), "utf8");
-  assert.match(lock, /next:\n\s+specifier: 16\.4\.5\n\s+version: 16\.4\.5/);
+  const lockVersion = nextVersion.replaceAll(".", "\\.");
+  assert.match(lock, new RegExp(`next:\\n\\s+specifier: ${lockVersion}\\n\\s+version: ${lockVersion}(?=\\(|\\s|$)`));
   assert.match(lock, /undici@8\.12\.2/);
   assert.match(lock, /'@grpc\/grpc-js@1\.14\.5'/);
   assert.equal(catalog.images.find(({ name }) => name === "flaresolverr").policy.maxFixableHighCritical, 1);

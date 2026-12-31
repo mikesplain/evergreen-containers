@@ -79,8 +79,8 @@ test("prepare-source copies catalog overlays into the source checkout", () => {
 
     assert.equal(result.status, 0, result.stderr);
     const packageJson = JSON.parse(readFileSync(path.join(source, "package.json"), "utf8"));
-    assert.equal(packageJson.dependencies["@kubernetes/client-node"], "^2.0.3");
-    assert.equal(packageJson.dependencies.uuid, "^11.1.1");
+    const overlay = JSON.parse(readFileSync(new URL("../overlays/democratic-csi/package.json", import.meta.url), "utf8"));
+    assert.deepEqual(packageJson, overlay);
   } finally {
     rmSync(source, { recursive: true, force: true });
   }
