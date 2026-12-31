@@ -25,6 +25,10 @@ updates:
       - dependency-name: yargs
         update-types:
           - version-update:semver-major
+      # The driver expects require("lru-cache") to be a constructor.
+      - dependency-name: lru-cache
+        update-types:
+          - version-update:semver-major
     groups:
       democratic-csi-npm:
         patterns:
